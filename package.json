@@ -1,0 +1,13 @@
+{
+  "name": "pai-install",
+  "version": "1.0.0",
+  "description": "PAI v2.5 Foundation Installer for Linux",
+  "type": "module",
+  "scripts": {
+    "install-pai": "bun run src/main.ts",
+    "check": "bun build --no-bundle src/main.ts --outdir /dev/null"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

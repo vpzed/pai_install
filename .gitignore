@@ -1,0 +1,5 @@
+DA-README.md
+DA-PLAN.md
+node_modules/
+*.tsbuildinfo
+.env
