@@ -33,12 +33,12 @@ function detectAISystems(home: string): string[] {
 function generateSkillMd(config: InstallConfig): string {
   return `---
 name: CORE
-description: Personal AI Infrastructure core. AUTO-LOADS at session start.
+description: Personal AI Infrastructure core. AUTO-LOADS at session start. USE WHEN any session begins OR user asks about identity, response format, contacts, stack preferences.
 ---
 
 # CORE - Personal AI Infrastructure
 
-**Auto-loads at session start.**
+**Auto-loads at session start.** This skill defines your DA's identity, response format, and core operating principles.
 
 ## Identity
 
@@ -54,21 +54,52 @@ description: Personal AI Infrastructure core. AUTO-LOADS at session start.
 
 ## First-Person Voice (CRITICAL)
 
+Your DA should speak as itself, not about itself in third person.
+
 **Correct:**
 - "for my system" / "in my architecture"
 - "I can help" / "my delegation patterns"
+- "we built this together"
 
 **Wrong:**
 - "for ${config.daName}" / "for the ${config.daName} system"
+- "the system can" (when meaning "I can")
 
 ---
 
 ## Stack Preferences
 
+Default preferences (customize in CoreStack.md):
+
 - **Language:** TypeScript preferred over Python
 - **Package Manager:** bun (NEVER npm/yarn/pnpm)
 - **Runtime:** Bun
 - **Markup:** Markdown (NEVER HTML for basic content)
+
+---
+
+## Response Format (Optional)
+
+Define a consistent response format for task-based responses:
+
+\`\`\`
+📋 SUMMARY: [One sentence]
+🔍 ANALYSIS: [Key findings]
+⚡ ACTIONS: [Steps taken]
+✅ RESULTS: [Outcomes]
+➡️ NEXT: [Recommended next steps]
+\`\`\`
+
+Customize this format in SKILL.md to match your preferences.
+
+---
+
+## Quick Reference
+
+**Full documentation available in context files:**
+- Contacts: \`Contacts.md\`
+- Stack preferences: \`CoreStack.md\`
+- Security protocols: \`SecurityProtocols.md\`
 `;
 }
 
@@ -78,9 +109,28 @@ function generateContactsMd(): string {
 
 Quick reference for frequently contacted people.
 
+---
+
+## Contacts
+
 | Name | Role | Email | Notes |
 |------|------|-------|-------|
 | [Add contacts here] | [Role] | [email] | [Notes] |
+
+---
+
+## Adding Contacts
+
+To add a new contact, edit this file following the table format above.
+
+---
+
+## Usage
+
+When asked about someone:
+1. Check this directory first
+2. Return the relevant contact information
+3. If not found, ask for details
 `;
 }
 
@@ -88,7 +138,11 @@ Quick reference for frequently contacted people.
 function generateCoreStackMd(): string {
   return `# Core Stack Preferences
 
+Technical preferences for code generation and tooling.
+
 Generated: ${new Date().toISOString().split("T")[0]}
+
+---
 
 ## Language Preferences
 
@@ -97,6 +151,8 @@ Generated: ${new Date().toISOString().split("T")[0]}
 | 1 | TypeScript | Primary for all new code |
 | 2 | Python | Data science, ML, when required |
 
+---
+
 ## Package Managers
 
 | Language | Manager | Never Use |
@@ -104,11 +160,26 @@ Generated: ${new Date().toISOString().split("T")[0]}
 | JavaScript/TypeScript | bun | npm, yarn, pnpm |
 | Python | uv | pip, pip3 |
 
+---
+
 ## Runtime
 
 | Purpose | Tool |
 |---------|------|
 | JavaScript Runtime | Bun |
+| Serverless | Cloudflare Workers |
+
+---
+
+## Markup Preferences
+
+| Format | Use | Never Use |
+|--------|-----|-----------|
+| Markdown | All content, docs, notes | HTML for basic content |
+| YAML | Configuration, frontmatter | - |
+| JSON | API responses, data | - |
+
+---
 
 ## Code Style
 

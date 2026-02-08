@@ -144,6 +144,7 @@ export async function install(config: InstallConfig): Promise<StepResult> {
   await mergeAndWriteSettings(pd, {
     daidentity: {
       name: config.daName,
+      fullName: config.daName,
       displayName: config.daName,
     },
     principal: {

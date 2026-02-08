@@ -67,8 +67,8 @@ function buildHooksConfig(): Record<string, unknown> {
       SessionStart: [
         {
           hooks: [
-            { type: "command", command: "bun run ${PAI_DIR}/hooks/LoadContext.hook.ts" },
             { type: "command", command: "bun run ${PAI_DIR}/hooks/StartupGreeting.hook.ts" },
+            { type: "command", command: "bun run ${PAI_DIR}/hooks/LoadContext.hook.ts" },
             { type: "command", command: "bun run ${PAI_DIR}/hooks/CheckVersion.hook.ts" },
           ],
         },
